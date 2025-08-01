@@ -1,0 +1,109 @@
+<div class="app-layout">
+  <app-sidebar 
+    [class.sidebar-visible]="isSidebarOpen"
+    (createConversationRequest)="openCreateDialog()"
+  ></app-sidebar>
+  
+  <!-- Overlay per mobile -->
+  @if (isSidebarOpen) {
+    <div class="mobile-overlay" (click)="closeSidebar()"></div>
+  }
+  
+  <div class="main-content" [class.sidebar-open]="isSidebarOpen">
+    <div class="main-header">
+      <button class="sidebar-toggle-btn" (click)="toggleSidebar()" title="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <h2 class="header-title">AI Chat</h2>
+      <button class="theme-toggle-btn" (click)="toggleTheme()" [title]="isDarkTheme ? 'Switch to light theme' : 'Switch to dark theme'">
+        @if (isDarkTheme) {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        } @else {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        }
+      </button>
+    </div>
+    <div class="container">
+      
+      <div class="scrollable-area" #scrollableArea>
+        @if (currentConversation) {
+          @for (msg of messages; track msg.content) {
+            <div class="message-container" [class.user-message]="msg.role === 'user'" [class.assistant-message]="msg.role === 'assistant'">
+              <div class="message-content">
+                <span class="role">{{ msg.role }}: </span>
+                @if (msg.role === 'assistant') {
+                  <button 
+                  class="copy-btn" 
+                  (click)="copyMessage(msg.content)" 
+                  title="Copy message"
+                  >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              }
+            </div>
+            <p [innerHTML]="getMessageContent(msg.content)"></p>
+              @if(msg.stats){
+                <div class="message-stats">
+                  <span class="stats">Input token: {{msg.stats.usage.promptTokens}}</span>
+                  <span style=" margin-right: 12px; color:lightgray">Output token: {{msg.stats.usage.completionTokens}}</span>
+                </div>
+              }
+            </div>
+          }
+        } @else {
+          <div class="welcome-message">
+            <h2>Welcome to AI Chat</h2>
+            <p>Select a conversation from the sidebar or create a new one to start chatting!</p>
+          </div>
+        }
+      </div>
+      
+      <div class="input-container">
+        <input
+          type="text"
+          [(ngModel)]="newMessage"
+          placeholder="Type your message..."
+         class="input"
+          onfocus="this.style.borderColor='var(--primary-color)'"
+          onblur="this.style.borderColor='#ccc'"
+        />
+        <button (click)="send()" [disabled]="isLoading" class="send-btn" title="Send message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22,2 15,22 11,13 2,9"></polygon>
+          </svg>
+        </button>
+          @if (isLoading) {
+            <div class="loader"></div>
+          }
+      </div>
+      
+    </div>
+  </div>
+  
+  <app-conversation-dialog
+    [isVisible]="showCreateDialog"
+    title="Create New Conversation"
+    (confirm)="onCreateConversation($event)"
+    (cancel)="onCancelCreate()"
+  ></app-conversation-dialog>
+</div>

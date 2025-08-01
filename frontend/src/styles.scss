@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+/* @import 'highlight.js/scss/monokai-sublime.scss'; */
+
+/* CSS Custom Properties for theming */
+:root {
+    --primary-color: #9096a2; /* Elegant gray */
+    --primary-hover: #4b5563; /* Darker gray on hover */
+    --primary-light: #9ca3af; /* Light gray */
+    --primary-dark: #374151; /* Dark gray */
+}
+
+body {
+    font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Nasconde scroll del body */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark theme styles */
+body.dark-theme {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}

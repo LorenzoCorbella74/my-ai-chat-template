@@ -1,0 +1,482 @@
+.app-layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+// Stili per la sidebar con animazione
+::ng-deep app-sidebar {
+    transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+    z-index: 1000;
+    position: relative;
+    flex-shrink: 0;
+    width: 0; // Di default nascosta
+    min-width: 0;
+    overflow: hidden;
+    transform: translateX(-100%);
+    
+    &.sidebar-visible {
+        transform: translateX(0);
+        width: 300px; // Larghezza quando aperta
+    }
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    width: 100%; // Di default occupa tutto lo spazio
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: white;
+    border-bottom: 1px solid #e1e5e9;
+    min-height: 50px;
+    gap: 12px;
+}
+
+.header-title {
+    flex: 1;
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+}
+
+.sidebar-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    color: #666;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    &:hover {
+        background-color: #f5f5f5;
+        color: #0078d4;
+    }
+    
+    svg {
+        transition: transform 0.2s ease;
+    }
+    
+    &:hover svg {
+        transform: scale(1.1);
+    }
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    color: #666;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    &:hover {
+        background-color: #f5f5f5;
+        color: #0078d4;
+    }
+    
+    svg {
+        transition: transform 0.2s ease;
+    }
+    
+    &:hover svg {
+        transform: scale(1.1);
+    }
+}
+
+.container {
+    margin: 0 auto;
+    max-width: 1024px;
+    overflow-x: hidden; 
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+
+
+.role{
+    font-weight: 600; 
+    margin-right: 12px;
+}
+
+.stats{
+    margin-right: 12px; 
+    color:lightgray;
+}
+
+.message-container {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #fafafa;
+    
+    &.user-message {
+        background-color: #f0f4f8;
+        margin-right: 48px;
+    }
+    
+    &.assistant-message {
+        background-color: #fafafa;
+        margin-left: 48px;
+    }
+}
+
+.message-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+}
+
+.message-stats {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e1e5e9;
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    color: #666;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+    
+    &:hover {
+        background-color: #f0f0f0;
+        color: var(--primary-color);
+    }
+    
+    svg {
+        transition: transform 0.2s ease;
+    }
+    
+    &:hover svg {
+        transform: scale(1.1);
+    }
+}
+
+.message-container:hover .copy-btn {
+    opacity: 1;
+}
+
+.scrollable-area {
+    flex: 1;
+    max-height: calc(100vh - 170px); // Aggiustato per l'header (50px) + input container (120px)
+    overflow-y: auto;
+    overflow-x: hidden; // Nasconde esplicitamente lo scroll orizzontale
+    word-wrap: break-word; // Spezza le parole lunghe
+    word-break: break-word; // Compatibilità per browser diversi
+    padding: 20px;
+}
+.input-container{
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 20px;
+    border-top: 1px solid #e1e5e9;
+    width: 100%;
+    box-sizing: border-box; // Include padding e border nella larghezza
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.2s;
+    box-sizing: border-box; // Include padding e border nella larghezza
+    
+    &:disabled {
+        background-color: #f5f5f5;
+        color: #666;
+    }
+}
+
+button {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+    
+    &:hover:not(:disabled) {
+        background-color: var(--primary-hover);
+    }
+    
+    &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+}
+
+.send-btn {
+    padding: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    
+    &:hover:not(:disabled) {
+        background-color: var(--primary-hover);
+        transform: translateY(-1px);
+    }
+    
+    &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+    
+    svg {
+        transition: transform 0.2s ease;
+    }
+    
+    &:hover:not(:disabled) svg {
+        transform: scale(1.1);
+    }
+}
+
+.loader {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0078d4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.welcome-message {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    color: #666;
+    
+    h2 {
+        margin-bottom: 16px;
+        color: #333;
+    }
+    
+    p {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+}
+
+.mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-overlay {
+        display: block;
+    }
+}
+
+// Media queries per dispositivi mobili
+@media (max-width: 768px) {
+    ::ng-deep app-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1001;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        
+        &:not(.sidebar-visible) {
+            transform: translateX(-100%);
+            width: 0;
+        }
+        
+        &.sidebar-visible {
+            width: 300px !important;
+            transform: translateX(0);
+        }
+    }
+    
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    .sidebar-toggle-btn {
+        background-color: #f8f9fa;
+        border: 1px solid #e1e5e9;
+    }
+    
+    .header-title {
+        font-size: 1.1rem;
+    }
+    
+    .new-chat-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .theme-toggle-btn {
+        padding: 6px;
+    }
+}
+
+/* Dark theme styles */
+:host-context(body.dark-theme) {
+    .main-header {
+        background: #2d2d2d;
+        border-bottom-color: #404040;
+    }
+    
+    .header-title {
+        color: #ffffff;
+    }
+    
+    .sidebar-toggle-btn,
+    .theme-toggle-btn {
+        color: #cccccc;
+        
+        &:hover {
+            background-color: #404040;
+            color: #ffffff;
+        }
+    }
+    
+    .scrollable-area {
+        background: #1a1a1a;
+    }
+    
+    .input-container {
+        background: #2d2d2d;
+        border-top-color: #404040;
+    }
+    
+    .input {
+        background: #404040;
+        border-color: #555555;
+        color: #ffffff;
+        
+        &::placeholder {
+            color: #cccccc;
+        }
+        
+        &:focus {
+            border-color: var(--primary-color);
+        }
+    }
+    
+    .welcome-message {
+        color: #cccccc;
+        
+        h2 {
+            color: #ffffff;
+        }
+    }
+    
+    .role {
+        color: #ffffff;
+    }
+    
+    .stats {
+        color: #888888;
+    }
+    
+    .mobile-overlay {
+        background-color: rgba(0, 0, 0, 0.7);
+    }
+    
+    .message-container {
+        background-color: #2d2d2d;
+    }
+    
+    .message-stats {
+        border-top-color: #404040;
+    }
+    
+    .copy-btn {
+        color: #cccccc;
+        
+        &:hover {
+            background-color: #404040;
+            color: var(--primary-color);
+        }
+    }
+}
+
+// Message container dark theme styles
+.dark-theme .message-container {
+    background-color: #374151;
+    
+    &.user-message {
+        background-color: #1f2937;
+    }
+    
+    &.assistant-message {
+        background-color: #374151;
+    }
+}
+
+.dark-theme .copy-btn {
+    color: #9ca3af;
+    
+    &:hover {
+        background-color: #4b5563;
+        color: var(--primary-color);
+    }
+}
